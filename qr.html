@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETERNK QR PRO — Professional QR Platform</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --glass: rgba(255,255,255,0.08);
+      --gold: #d4af37;
+      --blue: #4facfe;
+      --purple: #9f7aea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1a1f36, #05070d);
+      color: #ffffff;
+    }
+
+    header {
+      padding: 32px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+    }
+
+    .badge {
+      background: linear-gradient(90deg, var(--gold), #fff3b0);
+      color: #000;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero {
+      padding: 120px 60px 90px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 56px;
+      font-weight: 900;
+      max-width: 1100px;
+      margin: auto;
+      background: linear-gradient(90deg, #ffffff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin-top: 28px;
+      font-size: 20px;
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #cfd3ff;
+      line-height: 1.8;
+    }
+
+    .hero-note {
+      margin-top: 35px;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .dashboard {
+      max-width: 1500px;
+      margin: auto;
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 45px;
+    }
+
+    @media (max-width: 1100px) {
+      .dashboard { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--glass);
+      border-radius: 26px;
+      padding: 42px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 45px 120px rgba(0,0,0,0.75);
+    }
+
+    .panel h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      font-size: 14px;
+      color: #bfc3ff;
+      margin-bottom: 34px;
+      line-height: 1.8;
+    }
+
+    label {
+      font-size: 13px;
+      color: #b8bbff;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 16px;
+      margin: 8px 0 22px;
+      border-radius: 14px;
+      border: none;
+      background: #0f1325;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: #000;
+    }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold), #fff3b0);
+      color: #000;
+    }
+
+    .preview {
+      text-align: center;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      padding: 34px;
+      border-radius: 32px;
+      background: #ffffff;
+      box-shadow: 0 35px 95px rgba(0,0,0,0.65);
+    }
+
+    .qr-frame h4 {
+      margin-top: 24px;
+      color: #000;
+      font-weight: 800;
+    }
+
+    .premium-note {
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.7px;
+    }
+
+    .capabilities {
+      max-width: 1400px;
+      margin: auto;
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 45px;
+    }
+
+    .capability {
+      background: var(--glass);
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .capability h4 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    .capability p {
+      font-size: 14px;
+      color: #bfc3ff;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 50px;
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PETERNK QR PRO</h1>
+  <span class="badge">PROFESSIONAL EDITION</span>
+</header>
+
+<section class="hero">
+  <h2>A Professional QR Platform for Modern Digital Operations</h2>
+  <p>
+    PETERNK QR PRO is a robust, professional QR code generation and branding platform
+    designed for organizations, teams, and individuals who require reliability,
+    clarity, and visual consistency across digital and physical environments.
+  </p>
+  <div class="hero-note">
+    BUILT FOR PROFESSIONAL USE • MULTI-PURPOSE • FUTURE-READY
+  </div>
+</section>
+
+<section class="dashboard">
+  <div class="panel">
+    <h3>QR Management Console</h3>
+    <p>
+      The QR Management Console enables users to generate high-quality QR codes
+      for communication, access, identification, documentation, and operational
+      workflows. The system is optimized for accuracy, clarity, and professional output.
+    </p>
+
+    <label>QR Code Category</label>
+    <select id="qrType">
+      <option>Website or Text Information</option>
+      <option>WhatsApp Communication</option>
+      <option>Wi-Fi Network Access</option>
+      <option>Email Contact Information</option>
+      <option>Location or Map Reference</option>
+      <option>Digital Payment or Reference</option>
+    </select>
+
+    <label>QR Content</label>
+    <input id="qrText" placeholder="Enter approved text, link, or information" />
+
+    <div class="row">
+      <div>
+        <label>Output Resolution</label>
+        <select id="qrSize">
+          <option value="260">Standard Digital</option>
+          <option value="320">High Definition</option>
+          <option value="380">Large Format / Print</option>
+        </select>
+      </div>
+      <div>
+        <label>Color Style</label>
+        <select id="qrColor">
+          <option value="#000000">Classic Black</option>
+          <option value="#4facfe">Professional Blue</option>
+          <option value="#9f7aea">Modern Purple</option>
+          <option value="#d4af37">Premium Gold</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="generateQR()">Generate QR Code</button>
+    <button class="btn btn-gold" onclick="downloadQR()">Download QR Asset</button>
+  </div>
+
+  <div class="panel preview">
+    <h3>Live Preview</h3>
+    <div class="qr-frame">
+      <div id="qrcode"></div>
+      <h4>PETERNK QR PRO</h4>
+    </div>
+    <div class="premium-note">
+      ✔ Clear Output • ✔ Print-Ready • ✔ Professional Standard
+    </div>
+  </div>
+</section>
+
+<section class="capabilities">
+  <div class="capability">
+    <h4>Professional Reliability</h4>
+    <p>
+      Designed to generate QR codes with high error correction and dependable
+      scan performance across devices, print formats, and lighting conditions.
+    </p>
+  </div>
+
+  <div class="capability">
+    <h4>Versatile Use Cases</h4>
+    <p>
+      Suitable for education, business, events, documentation, payments,
+      identification, and everyday professional communication.
+    </p>
+  </div>
+
+  <div class="capability">
+    <h4>Clean Visual Presentation</h4>
+    <p>
+      Focused on clarity and brand-neutral design, ensuring QR codes remain readable
+      and visually appropriate in any context.
+    </p>
+  </div>
+
+  <div class="capability">
+    <h4>Future-Ready Platform</h4>
+    <p>
+      Built with scalability in mind, allowing the platform to evolve with
+      additional features, integrations, and enhancements over time.
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 PETERNK QR PRO — Professional QR Platform
+</footer>
+
+<script>
+  function generateQR() {
+    const text = document.getElementById('qrText').value;
+    const size = document.getElementById('qrSize').value;
+    const color = document.getElementById('qrColor').value;
+    const box = document.getElementById('qrcode');
+    box.innerHTML = '';
+
+    if (!text) return alert('Please enter QR content');
+
+    new QRCode(box, {
+      text,
+      width: size,
+      height: size,
+      colorDark: color,
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+  function downloadQR() {
+    const img = document.querySelector('#qrcode img');
+    if (!img) return alert('Generate a QR code first');
+    const a = document.createElement('a');
+    a.href = img.src;
+    a.download = 'PETERNK-QR-PRO.png';
+    a.click();
+  }
+</script>
+
+</body>
+</html>
